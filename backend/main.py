@@ -10,13 +10,23 @@ from urllib.request import Request, urlopen
 import yfinance as yf
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+# 1. Initialize the app FIRST 🚀
+app = FastAPI()
+
+# 2. Add the middleware SECOND 🛡️
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allows all origins to access the API
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# 3. Your routes go THIRD 🛣️
+@app.get("/")
+def read_root():
+    return {"status": "System Online"}
 try:
     from nsepython import nse_fiidii, nse_optionchain_scrapper, pcr
 except Exception:  # pragma: no cover
