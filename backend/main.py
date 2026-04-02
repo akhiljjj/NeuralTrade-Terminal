@@ -10,7 +10,13 @@ from urllib.request import Request, urlopen
 import yfinance as yf
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows all origins to access the API
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 try:
     from nsepython import nse_fiidii, nse_optionchain_scrapper, pcr
 except Exception:  # pragma: no cover
