@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { Brain, Sparkles } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-const API_BASE_URL = "http://localhost:8000"
+const API_BASE_URL = "https://neuraltrade-terminal-production.up.railway.app"
 
 interface AiSummaryResponse {
   timestamp?: string

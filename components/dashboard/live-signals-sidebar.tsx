@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { ScrollArea } from "@/components/ui/scroll-area"
 
- const API_BASE_URL = "http://localhost:8000"
+ const API_BASE_URL = "https://neuraltrade-terminal-production.up.railway.app"
 
 type SignalType = "BUY" | "SELL" | "NEUTRAL"
 
